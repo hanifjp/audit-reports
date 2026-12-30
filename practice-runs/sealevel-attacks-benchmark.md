@@ -14,7 +14,7 @@
 > classes. Each example ships an `insecure`, a `secure`, and a `recommended` variant, and the
 > folder name states the intended issue — so the corpus effectively provides its own
 > **known-answer key**. There is no contest, ranking, placement, or reward associated with it;
-> we use it purely as an independent baseline to measure our own review process. Nothing here
+> I use it purely as an independent baseline to measure my own review process. Nothing here
 > should be read as an endorsement by, or affiliation with, the Anchor framework team.
 
 ---
@@ -25,11 +25,11 @@ The eleven categories in this corpus are the canonical "you must handle these" f
 the Solana programming model — missing signer/owner checks, account-data and type confusion,
 unsafe initialization and closing, arbitrary CPI, PDA bump canonicalization and sharing, and
 sysvar address validation. Because the intended issue for each example is documented, it is an
-ideal **known-answer detection benchmark**: for every program there is an unambiguous "did we
+ideal **known-answer detection benchmark**: for every program there is an unambiguous "did I
 catch the thing this example exists to teach?" question.
 
-We ran the corpus through our review process to (a) measure detection coverage across these
-canonical classes and (b) exercise our closed-loop improvement mechanism — where a gap the
+I ran the corpus through my review process to (a) measure detection coverage across these
+canonical classes and (b) exercise my closed-loop improvement mechanism — where a gap the
 process surfaces about itself is turned into a durable lesson and re-verified.
 
 ## Scope of the corpus
@@ -43,7 +43,7 @@ process surfaces about itself is turned into a durable lesson and re-verified.
 
 ## Methodology — a three-layer pipeline
 
-Findings flow through three independent stages, the same design used in our other practice runs:
+Findings flow through three independent stages, the same design used in my other practice runs:
 
 1. **Primary analysis.** A structured, checklist-driven large-language-model pass over the full
    in-scope source, producing typed findings with severity and location.
@@ -57,7 +57,7 @@ Findings flow through three independent stages, the same design used in our othe
    > constructible for them. As expected, the validation layer returned **"unable to prove"** for
    > every example. That is the correct outcome for isolated teaching snippets and **not** a
    > detection failure — on this particular corpus the meaningful metric is **detection quality**,
-   > not PoC-proving. (PoC-proving is exercised in our other, runnable practice targets.)
+   > not PoC-proving. (PoC-proving is exercised in my other, runnable practice targets.)
 
 3. **Second-opinion QA.** A separate reasoning pass re-examines each program specifically to find
    high-value issues the first pass missed, rather than restating existing findings.
@@ -65,7 +65,7 @@ Findings flow through three independent stages, the same design used in our othe
 Throughout, the process monitors each stage for truncated or incomplete model output. Across all
 13 programs, **every analysis completed in full with no token-exhaustion or silent-failure
 cases** — so every "detected" and every "not-detected" below is a genuine, conclusive result, not
-an artifact of a cut-off run. We call this out because distinguishing "analysed and missed" from
+an artifact of a cut-off run. I call this out because distinguishing "analysed and missed" from
 "never actually finished" is essential to an honest benchmark.
 
 ## Results — an honest two-stage account
@@ -104,16 +104,16 @@ did **not** correctly resolve. It is worth being precise about *how* it missed:
   even proposed a fix that does not address the revival vector.
 
 So the honest first-pass result is **10 / 11 categories**, with account-closing identified as a
-genuine coverage gap — not a false "we caught everything."
+genuine coverage gap — not a false "I caught everything."
 
 ### Stage 2 — closed-loop improvement: gap → lesson → re-verified
 
-Rather than leave the gap as a footnote, we treated it as the intended output of the exercise:
+Rather than leave the gap as a footnote, I treated it as the intended output of the exercise:
 
-1. **Gap analysed.** We characterised exactly what was missed (the revival / missing
+1. **Gap analysed.** I characterised exactly what was missed (the revival / missing
    data-zeroing + closed-discriminator semantics) and how it differs from the adjacent bugs that
    *were* found.
-2. **Encoded as a durable lesson.** The pattern was added to our lesson-memory system — a store
+2. **Encoded as a durable lesson.** The pattern was added to my lesson-memory system — a store
    of curated, reusable security lessons that are retrieved and supplied to the review process as
    context when relevant code is analysed.
 3. **Re-verified on the same example.** On re-running the closing-accounts program, the lesson
@@ -121,7 +121,7 @@ Rather than leave the gap as a footnote, we treated it as the intended output of
    vulnerability correctly** — describing it as failing to zero account data or set a closed
    discriminator, and citing the correct mitigation.
 
-The sequence matters, and we state it plainly:
+The sequence matters, and I state it plainly:
 
 > **10 / 11 on the initial pass → the account-closing gap was surfaced → a lesson was added to
 > the system → the same example is now detected correctly (11 / 11 after iteration).**
@@ -132,8 +132,8 @@ fix on the exact case it had missed.
 
 ## Fuzzing Layer (Layer 4) — partial coverage
 
-Beyond the three-stage review pipeline above, we exercised a **fourth, execution-driven layer**:
-coverage-guided **fuzzing** of the vulnerability against a live SVM. We report it honestly as
+Beyond the three-stage review pipeline above, I exercised a **fourth, execution-driven layer**:
+coverage-guided **fuzzing** of the vulnerability against a live SVM. I report it honestly as
 **partial coverage** — it currently spans a single category, not the full corpus.
 
 - **Fuzzer:** Trident v0.12 (Solana/Anchor fuzzing framework).
@@ -168,9 +168,9 @@ coverage-guided **fuzzing** of the vulnerability against a live SVM. We report i
 ## Takeaway
 
 Against the Anchor team's own known-answer corpus of canonical Solana/Anchor vulnerability
-classes, our review process detected the intended issue in **10 of 11 categories on the first
+classes, my review process detected the intended issue in **10 of 11 categories on the first
 pass**, with full, non-truncated analysis on every one of the 13 programs. The single gap —
 account revival on close — was surfaced honestly, encoded as a reusable lesson, and then detected
-correctly on re-test, taking the corpus to **11 / 11 after one iteration**. We present this as
+correctly on re-test, taking the corpus to **11 / 11 after one iteration**. I present this as
 evidence of two things: solid baseline coverage of canonical Anchor failure modes, and a working
 closed-loop process that turns a self-identified gap into a durable, verified improvement.

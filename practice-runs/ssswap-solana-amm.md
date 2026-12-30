@@ -11,10 +11,10 @@
 > This is a **practice/training exercise**, not an official audit engagement or a
 > contest submission. The target code is from **CodeHawks "First Flight" #41 (SSSwap)**,
 > a public, beginner-oriented educational security contest that **concluded in mid‑2025
-> (May–June 2025)**. We did **not** participate in the live contest, made **no official
+> (May–June 2025)**. I did **not** participate in the live contest, made **no official
 > submission**, and claim **no placement, ranking, or reward**. The official finding set
-> was published after the contest closed; we use it here purely as a **known-answer key**
-> to measure our internal tooling against an independent baseline. Nothing here should be
+> was published after the contest closed; I use it here purely as a **known-answer key**
+> to measure my internal tooling against an independent baseline. Nothing here should be
 > read as an endorsement by, or affiliation with, the contest organizer or the original
 > project author.
 
@@ -24,7 +24,7 @@
 
 AMM/DEX math bugs (liquidity-share accounting, invariant preservation, rounding, decimal
 handling) are a distinct failure class from the vault/lending/crowdfunding patterns most
-checklists emphasize. We ran SSSwap through our audit pipeline as a controlled, known-answer
+checklists emphasize. I ran SSSwap through my audit pipeline as a controlled, known-answer
 benchmark to (a) validate coverage on AMM-specific logic and (b) exercise a multi-layer
 design where independent passes catch what a single pass misses.
 
@@ -67,19 +67,19 @@ truncation and an initialization griefing vector) below the official High tier.
 | 6 | Pool initialization can be griefed by pre-creating the pool's token accounts | Medium | Second-opinion QA |
 
 **Coverage: 4 / 5 official High-severity findings, plus additional lower-severity findings
-including via the second-opinion QA layer.** We deliberately do **not** claim "found every bug"
+including via the second-opinion QA layer.** I deliberately do **not** claim "found every bug"
 or "100% coverage."
 
 ## Limitations & ongoing development
 
 - **One official High was not caught:** missing **decimal validation at pool initialization**
   (H‑03) — the pipeline did not flag that a pool can be created from two tokens with
-  mismatched decimals. This is recorded as an open area of continued development; we are
+  mismatched decimals. This is recorded as an open area of continued development; I am
   choosing **not** to over-tune the checklist against this single case, and will revisit it
   after evaluating a broader set of AMM samples.
 - **The multi-layer design also catches its own noise:** the primary pass proposed one
   reentrancy/ordering-style issue that does not apply to Solana's execution model; the
-  validation layer correctly declined to confirm it. We call this out to be transparent about
+  validation layer correctly declined to confirm it. I call this out to be transparent about
   false-positive handling rather than presenting a cherry-picked result.
 
 ## Takeaway

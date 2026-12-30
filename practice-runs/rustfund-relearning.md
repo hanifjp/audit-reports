@@ -11,9 +11,9 @@
 > This is a **practice/training exercise**, not an official audit engagement or a contest
 > submission. The target code is from the **CodeHawks "Rust Fund" First Flight**
 > (`CodeHawks-Contests/2025-03-rustfund`), a public, beginner-oriented educational security
-> contest that **concluded in 2025**. We did **not** participate in the live contest, made
-> **no official submission**, and claim **no placement, ranking, or reward**. We use the code
-> here purely as a fixed target to re-run our own review process against an earlier internal
+> contest that **concluded in 2025**. I did **not** participate in the live contest, made
+> **no official submission**, and claim **no placement, ranking, or reward**. I use the code
+> here purely as a fixed target to re-run my own review process against an earlier internal
 > baseline, and to measure how the pipeline has changed. Nothing here should be read as an
 > endorsement by, or affiliation with, the contest organizer or the original project author.
 
@@ -21,9 +21,9 @@
 
 ## Why this exercise
 
-Our earlier practice runs (an AMM known-answer benchmark and the Anchor team's
+My earlier practice runs (an AMM known-answer benchmark and the Anchor team's
 `sealevel-attacks` corpus) each surfaced a specific gap, and each gap was turned into a durable
-lesson in our lesson-memory system. Since then the pipeline gained three concrete improvements:
+lesson in my lesson-memory system. Since then the pipeline gained three concrete improvements:
 
 - a **relevance/instinct filter** that classifies the program and pulls only the lesson-memory
   and checklist material that actually applies, instead of flooding the analysis with unrelated
@@ -34,13 +34,13 @@ lesson in our lesson-memory system. Since then the pipeline gained three concret
 
 The natural question is: *does a matured pipeline actually produce a different, better review of
 the same code than it did before?* RustFund is a good re-test target — it is a small, single-file
-crowdfunding program with a known family of bugs, so we can compare a fresh run directly against
-our own earlier baseline on the exact same source. This write-up is about the **delta**, not a
+crowdfunding program with a known family of bugs, so I can compare a fresh run directly against
+my own earlier baseline on the exact same source. This write-up is about the **delta**, not a
 score.
 
 ## Methodology — the same three-layer pipeline
 
-Findings flow through three independent stages, identical in shape to our other practice runs:
+Findings flow through three independent stages, identical in shape to my other practice runs:
 
 1. **Primary analysis.** A structured, checklist-driven large-language-model pass over the full
    in-scope source, producing typed findings with severity and location. For this run the
@@ -56,7 +56,7 @@ Findings flow through three independent stages, identical in shape to our other 
    > entrypoint to drive on-chain. A compiled proof-of-concept is therefore not constructible, and
    > as expected the validation layer returned **"unable to prove" for every finding**. That is the
    > **correct outcome for an isolated single-file target and not a detection failure** — the
-   > findings below are code-level certain from static analysis. (PoC-proving is exercised on our
+   > findings below are code-level certain from static analysis. (PoC-proving is exercised on my
    > other, runnable practice targets.)
 
 3. **Second-opinion QA.** A separate reasoning pass re-examines the program with a
@@ -67,16 +67,16 @@ Each stage is monitored for truncated or incomplete model output. Every stage in
 completed in full, so each result below is a genuine, conclusive outcome rather than an artifact
 of a cut-off analysis.
 
-## Results — an honest delta against our earlier baseline
+## Results — an honest delta against my earlier baseline
 
-Our earlier internal baseline on this code was **6 findings**: direct-lamport manipulation, a
+My earlier internal baseline on this code was **6 findings**: direct-lamport manipulation, a
 checks-effects-interactions (CEI) ordering issue, a missing withdrawal precondition, a
 contribution amount never incremented, an unsafe-timestamp `unwrap`, and a dead one-time deadline
 guard.
 
 The re-run **reproduced 5 of those 6**, surfaced **1 new higher-value finding** the earlier
 baseline never reported, and **corrected the severities** the model originally over-stated. It
-also **dropped one low-value finding** (the timestamp `unwrap`) — which we deliberately add back
+also **dropped one low-value finding** (the timestamp `unwrap`) — which I deliberately add back
 below for full coverage.
 
 | # | Finding | Realistic severity | Layer | vs. baseline |
@@ -90,7 +90,7 @@ below for full coverage.
 | — | **Unsafe timestamp `unwrap`** — `Clock::get().unwrap()` / `try_into().unwrap()` can panic instead of returning a handled error | Low | *(baseline; not re-surfaced this run — see below)* | **dropped this run** |
 
 **Net: 5 of 6 baseline findings reproduced, 1 new High-value finding added, 2 severities corrected
-downward, 1 low-value finding not re-surfaced.** We deliberately do **not** claim "found every bug"
+downward, 1 low-value finding not re-surfaced.** I deliberately do **not** claim "found every bug"
 or "the new pipeline is strictly better on every axis" — the dropped `unwrap` finding is exactly
 the kind of honest caveat below.
 
@@ -117,21 +117,21 @@ provide.
 The primary model originally tagged the two lamport/CEI findings (#4, #5) as **CVSS 9.8 /
 Critical**. That is **not** realistic on Solana: there is no EVM-style reentrancy on these paths,
 and direct-lamport / CEI-ordering issues on a program-owned PDA are **Medium**, not Critical, in
-the Solana execution model. We downgraded them accordingly. Reporting the *realistic* severity —
+the Solana execution model. I downgraded them accordingly. Reporting the *realistic* severity —
 even though it makes the headline look less dramatic — is the point of the exercise, not the
 inflated model number.
 
 ## Limitations & honest disclosure
 
-- **This is a self-comparison, not a published answer key.** The baseline is our own earlier
-  review of the same code, so the delta measures *our pipeline's change over time*, not
+- **This is a self-comparison, not a published answer key.** The baseline is my own earlier
+  review of the same code, so the delta measures *my pipeline's change over time*, not
   performance against an independent official finding set.
 - **No proof-of-concepts were produced, by design.** The reviewed target is a single-file snippet
   with no buildable workspace, so the validation layer correctly returned "unable to prove" for
   every finding. Detection and code-level reasoning are the metrics here; PoC-proving is exercised
-  on our runnable targets.
+  on my runnable targets.
 - **One low-value finding was not re-surfaced.** The unsafe-timestamp `unwrap` (Low/informational)
-  that the earlier baseline reported did not appear in the new run's ranked output. We add it back
+  that the earlier baseline reported did not appear in the new run's ranked output. I add it back
   above for coverage completeness and flag the non-reproduction honestly rather than quietly
   dropping it — a matured pipeline changing what it prioritises is not the same as that issue
   ceasing to exist.
@@ -142,9 +142,9 @@ inflated model number.
 ## Takeaway
 
 Re-running a matured review pipeline over the same RustFund code produced a **materially different
-and stronger result** than our earlier baseline: 5 of 6 prior findings reproduced, a **new
+and stronger result** than my earlier baseline: 5 of 6 prior findings reproduced, a **new
 High-value bug** (withdrawal replay / `amount_raised` never zeroed) surfaced by the second-opinion
-layer, and two over-stated Critical severities corrected down to a realistic Medium. We present
+layer, and two over-stated Critical severities corrected down to a realistic Medium. I present
 this as evidence of **continuous, honest improvement** — an audit process that gets sharper as its
 lesson-memory and relevance filtering mature — rather than a claim of being perfect from the first
 pass. The one non-reproduced low-value finding, and the "unable to prove" validation outcome on a

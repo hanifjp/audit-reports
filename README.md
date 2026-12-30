@@ -23,7 +23,6 @@
 | 🔬 **Multi-Layer Verification** | AI-assisted analysis → a second-opinion pass by a different AI model → my own review of the report |
 | 👁️ **Owner-Reviewed** | The analysis is AI-assisted, and I review every report before delivery |
 | ⚡ **Fast Delivery** | Spot audit in 24-48 hours, Full audit in 3-5 days |
-| 💰 **Competitive Pricing** | Enterprise quality at freelancer price |
 | 🔍 **Comprehensive** | Business logic, access control, math invariants, Anchor best practices |
 
 ---
@@ -142,7 +141,7 @@ Every Hafiz Labs audit report includes:
 
 - ✅ **Executive Summary** — Professional security assessment
 - ✅ **Vulnerability Table** — ID, Severity, Location, Description
-- ✅ **Remediation Plan** — Specific fix code for each finding
+- ✅ **Remediation Plan** — Suggested fix code where available
 - ✅ **Attack Scenario** — Step-by-step exploit walkthrough
 - ✅ **Files Reviewed** — File names, line counts, and SHA-256 hashes
 
