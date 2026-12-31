@@ -12,9 +12,10 @@
 
 **Hafiz Labs** is a one-person security practice specializing in smart contract audits for the **Solana** ecosystem. Every audit runs through a multi-layer pipeline: AI-assisted analysis, then a second-opinion pass by a different AI model. I review every report before delivery.
 
-> ⏸️ Automated proof-of-concept (PoC) runs in our pipeline are currently paused until an isolated
-> test environment is ready. Unless a report says otherwise, findings are based on code review.
-> Every report states which tests, if any, were run.
+> 🧪 Where possible, findings are tested with a proof of concept (PoC) in an isolated local
+> environment, with no network access while the code is built and run. Not every finding can be
+> proven automatically. A passing PoC is supporting evidence, not a guarantee. Each report states
+> the result.
 
 ### Why Hafiz Labs?
 
