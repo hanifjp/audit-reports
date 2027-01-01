@@ -14,15 +14,16 @@
 
 > 🧪 Where possible, findings are tested with a proof of concept (PoC) in an isolated local
 > environment, with no network access while the code is built and run. Not every finding can be
-> proven automatically. A passing PoC is supporting evidence, not a guarantee. Each report states
-> the result.
+> proven automatically, and I never present an automated result alone as proof. A finding is marked
+> as reproduced only after I have reviewed the local test and confirmed it. Each report states the
+> result.
 
 ### Why Hafiz Labs?
 
 | Feature | Details |
 |---------|---------|
 | 🔬 **Multi-Layer Verification** | AI-assisted analysis → a second-opinion pass by a different AI model → my own review of the report |
-| 👁️ **Owner-Reviewed** | The analysis is AI-assisted, and I review every report before delivery |
+| 👁️ **Personally Reviewed** | The analysis is AI-assisted, and I review every report before delivery |
 | ⚡ **Fast Delivery** | Spot audit in 24-48 hours, Full audit in 3-5 days |
 | 🔍 **Comprehensive** | Business logic, access control, math invariants, Anchor best practices |
 
